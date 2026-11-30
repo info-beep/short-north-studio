@@ -10,9 +10,8 @@ from the site folder (scrollcraft/builds/sun-studio-tan). Output is plain HTML,
 no framework. The homepage (index.html) is hand-built and is not touched.
 
 Facts come from the Sun Studio Tan Business and Brand Report (Nov 26, 2026).
-Prices the studio's own records disagree on (unlimited memberships, Express
-rinse, Wellness Boosts, whitening membership) are deliberately left to the
-booking site.
+Prices come from Joey's official price sheet (Nov 30, 2026). The sheet's
+cost column is internal and never goes on the site.
 """
 import json
 import os
@@ -166,14 +165,14 @@ def cta(h, p, label="Book Your Tan", second=""):
 
 TRIO = f'''<div class="trio">
   <a href="{{R}}spray-tanning/classic-airbrush/index.html" style="--g:{BASE};--hi:#2B1A10"><span><b>BASE</b><span class="t-meta">Norvell Original. A classic, understated sun-kissed finish.</span></span><span class="t-price">$42</span></a>
-  <a href="{{R}}spray-tanning/classic-airbrush/index.html#build" style="--g:{BUILD};--hi:#FFF4E8"><span><b>BUILD</b><span class="t-meta">Norvell Venetian. Violet-brown, olive-inspired, more depth.</span></span><span class="t-price">$52</span></a>
-  <a href="{{R}}spray-tanning/heated-evolv-airbrush/index.html" style="--g:{BRONZED};--hi:#FFF4E8"><span><b>BRONZED</b><span class="t-meta">Heated Evolv airbrush. Our signature, applied warm.</span></span><span class="t-price">$62</span></a>
+  <a href="{{R}}spray-tanning/classic-airbrush/index.html#build" style="--g:{BUILD};--hi:#FFF4E8"><span><b>BUILD</b><span class="t-meta">Norvell Venetian. Violet-brown tone, olive finish.</span></span><span class="t-price">$52</span></a>
+  <a href="{{R}}spray-tanning/heated-evolv-airbrush/index.html" style="--g:{BRONZED};--hi:#FFF4E8"><span><b>BRONZED</b><span class="t-meta">Evolv Heated Custom. Warm mist, fully customized.</span></span><span class="t-price">$62</span></a>
 </div>'''
 
 VISIT = '''<ol class="steps">
   <li><div><h3>Talk shade first</h3><p>Tell us the depth you want, the date you need it for, and anything your skin has done with color before. We match the formula and shade to you.</p></div></li>
   <li><div><h3>Airbrushed by hand</h3><p>A real person applies your tan in the studio, adjusting coverage as we go. No booth, no UV.</p></div></li>
-  <li><div><h3>Rinse on your schedule</h3><p>You leave with the rinse time for your formula. Need to shower sooner? Ask about the Express option, designed for a first rinse around two hours.</p></div></li>
+  <li><div><h3>Rinse on your schedule</h3><p>You leave with the rinse time for your formula. Need to shower sooner? Add the 2-Hour Rinse or the Express Upgrade, $9 each.</p></div></li>
   <li><div><h3>Let it develop</h3><p>Color can keep developing after the first rinse, often through the next day. About 7 to 10 days of wear is typical, depending on your skin, prep and aftercare.</p></div></li>
 </ol>'''
 
@@ -182,7 +181,7 @@ FAQ = [
     ("Will it look orange?", "We tailor the shade and depth to your skin tone and what you want. If you usually pull warm or have had an orange result somewhere else, tell us at your appointment. Our violet-brown BUILD formula is the one to ask about, or we will choose another option with you."),
     ("How do I prep, and what should I wear?", "Gently exfoliate and do any shaving or waxing the day before. Arrive clean, dry and free of heavy lotions, oils and deodorant. Bring loose, dark clothes and easy shoes for afterward. Follow the prep instructions sent with your booking."),
     ("How do I choose BASE, BUILD or BRONZED?", "BASE for an everyday glow, BUILD for a deeper violet-brown tone, BRONZED for the warm Evolv experience and a customized finish. Still undecided? Try <a href=\"{R}spray-tanning/find-your-tan/index.html\">Find Your Tan</a>, or tell us your preferred depth and occasion when you arrive."),
-    ("When can I shower, and when is the color finished?", "Follow the rinse time assigned to your formula. The Express option is designed for a first rinse around two hours. Color can still develop afterward, often through the next day. Hold off on sweating, swimming or getting wet until your rinse instructions say so."),
+    ("When can I shower, and when is the color finished?", "Follow the rinse time assigned to your formula. Want to shower sooner? Add the 2-Hour Rinse or the Express Upgrade ($9 each) when you book. Color can still develop afterward, often through the next day. Hold off on sweating, swimming or getting wet until your rinse instructions say so."),
     ("How do I keep my color even?", "Follow the first-rinse instructions, pat dry, and moisturize regularly once the color has developed. Go easy on harsh scrubs and long, hot soaks."),
     ("How should I plan for a wedding or photos?", "Book a trial a few weeks ahead if you can. The final tan usually lands one or two days before the event. Give us the date and we will work backward with you. More on the <a href=\"{R}spray-tanning/bridal/index.html\">bridal page</a>."),
     ("What's the cancellation or late policy?", "Cancel or reschedule at least five hours before your appointment. Arriving 10 minutes late forfeits the appointment and a fee applies. Your booking confirmation shows the fee."),
@@ -252,7 +251,8 @@ page("spray-tanning/classic-airbrush/index.html",
   <div class="prose">
     <p>A classic, understated sun-kissed finish. BASE is the tan that looks like a good week of weather, not a filter. It's an easy first tan and an easy habit.</p>
     <ul class="rows"><li><h3>BASE single session</h3><span class="price">$42</span><p>Norvell Original, airbrushed by hand with custom shade matching.</p></li>
-    <li><h3>Spray &amp; Save</h3><span class="price">$9.99/mo</span><p>One BASE tan every month and 30% off additional tans. $30 annual facility fee.</p></li></ul>
+    <li><h3>Base membership</h3><span class="price">$24.99/mo</span><p>Up to 2 tans a month, classic finish, upgrade anytime, rewards.</p></li>
+    <li><h3>Spray &amp; Stay</h3><span class="price">$9.99/mo</span><p>1 tan a month, no commitment, exclusive promos. Card only.</p></li></ul>
   </div>
 </div></section>
 
@@ -260,7 +260,8 @@ page("spray-tanning/classic-airbrush/index.html",
   <div><p class="eyebrow">BUILD · Norvell Venetian</p><h2>More depth, less orange worry.</h2></div>
   <div class="prose">
     <p>A violet-brown, olive-inspired finish with more depth. If you usually pull warm, or you've had an orange result somewhere else, BUILD is the formula to ask about.</p>
-    <ul class="rows"><li><h3>BUILD single session</h3><span class="price">$52</span><p>Norvell Venetian, airbrushed by hand with custom shade matching.</p></li></ul>
+    <ul class="rows"><li><h3>BUILD single session</h3><span class="price">$52</span><p>Norvell Venetian, airbrushed by hand with custom shade matching.</p></li>
+    <li><h3>Build membership</h3><span class="price">$39.99/mo</span><p>Unlimited Build tans, any custom color, priority booking, rewards.</p></li></ul>
   </div>
 </div></section>
 
@@ -310,10 +311,10 @@ page("spray-tanning/heated-evolv-airbrush/index.html",
   <div>
     <p class="eyebrow">BRONZED pricing</p>
     <h2>Heated Evolv, one session.</h2>
-    <p class="soft prose" style="margin-top:1rem">Unlimited BRONZED membership is also available. See the current monthly rate on the booking site. Bought a Groupon for heated airbrush? Choose the matching Groupon option when you book.</p>
+    <p class="soft prose" style="margin-top:1rem">Or go unlimited: the Bronzed membership is $59.99 a month for unlimited tans on every solution, plus a whitening session at member pricing. Bought a Groupon for heated airbrush? Choose the matching Groupon option when you book.</p>
     <div class="hero__actions">{book("Book BRONZED")}</div>
   </div>
-  <p class="big-price">$62<small>a session</small></p>
+  <p class="big-price">$62<small>a session, or $59.99/mo unlimited</small></p>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -366,7 +367,7 @@ page("spray-tanning/find-your-tan/index.html",
     <tbody>
       <tr><th scope="row">BASE</th><td data-label="Formula">Norvell Original</td><td data-label="Finish">Classic, understated sun-kissed</td><td data-label="Application">Airbrushed by hand</td><td class="num" data-label="Single">$42</td></tr>
       <tr><th scope="row">BUILD</th><td data-label="Formula">Norvell Venetian</td><td data-label="Finish">Violet-brown, olive-inspired, more depth</td><td data-label="Application">Airbrushed by hand</td><td class="num" data-label="Single">$52</td></tr>
-      <tr><th scope="row">BRONZED</th><td data-label="Formula">Evolv</td><td data-label="Finish">Warm, custom-finished to you</td><td data-label="Application">Heated airbrush, applied warm</td><td class="num" data-label="Single">$62</td></tr>
+      <tr><th scope="row">BRONZED</th><td data-label="Formula">Evolv Heated Custom</td><td data-label="Finish">Warm, custom-finished to you</td><td data-label="Application">Heated airbrush, applied warm</td><td class="num" data-label="Single">$62</td></tr>
     </tbody>
   </table>
   {TRIO}
@@ -420,7 +421,7 @@ page("spray-tanning/bridal/index.html",
 
 page("teeth-whitening/index.html",
      "LED Teeth Whitening in Columbus | BleachBright at Sun Studio Tan",
-     "In-studio BleachBright LED teeth whitening in Columbus' Short North. 30-minute session $139, 3-session package $239. Pair it with a spray tan.",
+     "In-studio BleachBright LED teeth whitening in Columbus' Short North. 30-minute session $139, 3-session package $299, $34 for Bronzed members. Pair it with a spray tan.",
      "#FBF7F2", [], "LED teeth whitening.",
      "A 30-minute BleachBright LED session, in the same studio as your tan. Glow and smile in one trip.",
      book("Book Whitening") + '<a class="link" href="#price">$139 a session</a>',
@@ -428,8 +429,9 @@ page("teeth-whitening/index.html",
   <div><p class="eyebrow">Pricing</p><h2>Simple.</h2></div>
   <div><ul class="rows">
     <li><h3>Single session</h3><span class="price">$139</span><p>One 30-minute in-studio BleachBright LED appointment.</p></li>
-    <li><h3>3-session package</h3><span class="price">$239</span><p>Three sessions, redeemed one visit at a time.</p></li>
-  </ul><p class="note">Check the booking page for current offers, memberships and any deposit.</p></div>
+    <li><h3>3-session package</h3><span class="price">$299</span><p>Best for lasting results. Three sessions, redeemed one visit at a time.</p></li>
+    <li><h3>Bronzed member price</h3><span class="price">$34</span><p>One session a month at member pricing with a <a href="{{R}}pricing/index.html#memberships">Bronzed membership</a>.</p></li>
+  </ul><p class="note">Check the booking page for current offers and any deposit.</p></div>
 </div></section>
 
 <section class="sec sec--tint"><div class="wrap split">
@@ -450,7 +452,7 @@ page("teeth-whitening/index.html",
 
 page("pricing/index.html",
      "Spray Tan Prices & Memberships Columbus | Sun Studio Tan Pricing",
-     "Sun Studio Tan pricing: BASE $42, BUILD $52, heated Evolv BRONZED $62, Spray & Save $9.99/month, LED whitening $139, Bridal Trial $125. Short North, Columbus.",
+     "Sun Studio Tan pricing: BASE $42, BUILD $52, heated Evolv BRONZED $62, memberships from $9.99/month, LED whitening $139, Bridal Trial $125. Short North, Columbus.",
      BUILD, [], "Pricing &amp; Memberships.",
      "Every price in one place. Memberships and package terms are confirmed at checkout.",
      book() + '<a class="link" href="#memberships">Memberships</a>',
@@ -462,30 +464,40 @@ page("pricing/index.html",
     <tbody>
       <tr><th scope="row">BASE</th><td data-label="Formula">Norvell Original</td><td data-label="Finish">Classic, understated sun-kissed</td><td class="num" data-label="Price">$42</td></tr>
       <tr><th scope="row">BUILD</th><td data-label="Formula">Norvell Venetian</td><td data-label="Finish">Violet-brown, more depth</td><td class="num" data-label="Price">$52</td></tr>
-      <tr><th scope="row">BRONZED</th><td data-label="Formula">Heated Evolv airbrush</td><td data-label="Finish">Warm application, tailored finish</td><td class="num" data-label="Price">$62</td></tr>
+      <tr><th scope="row">BRONZED</th><td data-label="Formula">Evolv Heated Custom</td><td data-label="Finish">Warm application, tailored finish</td><td class="num" data-label="Price">$62</td></tr>
     </tbody>
   </table>
-  <p class="note">Extras like the Express rinse and Wellness Boosts are priced at checkout.</p>
+  <h3 style="margin-top:3rem">Add-ons</h3>
+  <ul class="rows">
+    <li><h3>2-Hour Rinse</h3><span class="price">$9</span><p>Rinse add-on for any tan.</p></li>
+    <li><h3>Express Upgrade</h3><span class="price">$9</span><p>5-minute rinse for any tan.</p></li>
+    <li><h3>Wellness Boosts: Lift, Recover, Balance</h3><span class="price">$7 each</span><p>Lift for firmer-feeling skin, Recover to hydrate, Balance to calm and restore. Added to your tan, per visit.</p></li>
+  </ul>
 </div></section>
 
-<section class="sec sec--dark" id="memberships"><div class="wrap feature">
-  <div>
-    <p class="eyebrow">Memberships</p>
-    <h2>Spray &amp; Save.</h2>
-    <p class="soft prose" style="margin-top:1rem">One BASE tan every month and 30% off additional tans. $30 annual facility fee.</p>
-    <ul class="rows">
-      <li><h3>Unlimited BASE, BUILD or BRONZED</h3><p>Unlimited memberships for every level. See current monthly rates on the booking site. One-month minimum, then cancel from your member account.</p></li>
-    </ul>
-    <div class="hero__actions"><a class="btn" href="{BOOK}">Join on the booking site</a></div>
-  </div>
-  <p class="big-price">$9.99<small>a month</small></p>
+<section class="sec sec--dark" id="memberships"><div class="wrap">
+  <p class="eyebrow">Memberships</p>
+  <h2>Tan more. Pay less.</h2>
+  <table class="table table--dark">
+    <caption>Monthly memberships</caption>
+    <thead><tr><th scope="col">Membership</th><th scope="col">What you get</th><th scope="col" class="num">Monthly</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Spray &amp; Stay</th><td data-label="What you get">1 tan a month, no commitment, exclusive promos. Card only.</td><td class="num" data-label="Monthly">$9.99</td></tr>
+      <tr><th scope="row">Base</th><td data-label="What you get">Up to 2 tans a month, classic finish, upgrade anytime, rewards.</td><td class="num" data-label="Monthly">$24.99</td></tr>
+      <tr><th scope="row">Build</th><td data-label="What you get">Unlimited Build tans, any custom color, priority booking, rewards.</td><td class="num" data-label="Monthly">$39.99</td></tr>
+      <tr><th scope="row">Bronzed</th><td data-label="What you get">Unlimited tans on every solution, the heated booth, our longest-lasting finish, rewards, and whitening at the $34 member price.</td><td class="num" data-label="Monthly">$59.99</td></tr>
+    </tbody>
+  </table>
+  <p class="note note--dark">$30 annual facility fee, charged at signup. Cancel or pause anytime within the year at no additional charge.</p>
+  <div class="hero__actions"><a class="btn" href="{BOOK}">Join on the booking site</a></div>
 </div></section>
 
 <section class="sec"><div class="wrap split">
   <div><p class="eyebrow">Everything else</p><h2>Whitening, bridal, gifts.</h2></div>
   <div><ul class="rows">
     <li><h3>LED teeth whitening</h3><span class="price">$139</span><p>One 30-minute BleachBright session. <a href="{{R}}teeth-whitening/index.html">Details</a></p></li>
-    <li><h3>Whitening, 3 sessions</h3><span class="price">$239</span><p>Three sessions, redeemed one at a time.</p></li>
+    <li><h3>Whitening, 3 sessions</h3><span class="price">$299</span><p>Best for lasting results. Redeemed one at a time.</p></li>
+    <li><h3>Whitening, Bronzed members</h3><span class="price">$34</span><p>One session a month at member pricing.</p></li>
     <li><h3>Bridal Trial</h3><span class="price">$125</span><p>Lock in your wedding shade a few weeks out. <a href="{{R}}spray-tanning/bridal/index.html">Bridal planning</a></p></li>
     <li><h3>Gift cards and prepaid bundles</h3><p>Available on the booking site. Bundles redeem one visit at a time.</p></li>
   </ul></div>

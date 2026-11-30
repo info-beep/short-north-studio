@@ -20,10 +20,12 @@ recorded below as accepted assumptions, not as Joey's words. Anything marked
 
   The older four-level sheet (Norvell Basic / Venetian Premier / Tuscan Elite / Evolv VIP)
   in the sun-studio-ops and sun-studio-messaging skills is superseded.
-- Spray & Save: $9.99/month, one BASE tan a month, 30% off additional tans, $30 annual facility fee.
-- Unlimited BASE, BUILD and BRONZED memberships exist; monthly rates conflict across sources, so the
-  page sends people to the booking site for current rates. Same for Express rinse and Wellness Boost prices.
-- LED teeth whitening $139 (30 min). Bridal Trial $125.
+- Memberships (official price sheet, Nov 30 2026): Spray & Stay $9.99/mo (1 tan/month, no commitment,
+  card only, exclusive promos); Base $24.99/mo (up to 2 tans/month); Build $39.99/mo (unlimited Build);
+  Bronzed $59.99/mo (unlimited all solutions). $30 annual facility fee at signup, cancel or pause anytime.
+- Add-ons: 2-Hour Rinse $9, Express Upgrade $9, Wellness Boosts Lift / Recover / Balance $7 each.
+- Whitening: single $139, 3-session package $299, Bronzed member price $34.
+- Bridal Trial $125.
 - Upstairs at 612 N High St; validated parking at The Joseph Garage on Russell Street.
 - Booking: https://book.sunstudiotan.com
 
@@ -35,7 +37,7 @@ client numbers, or session times either, so there are no counters except the rea
 1. **Vibe:** golden hour, glossy, confident, a little cheeky. References: a Fenty
    Beauty campaign, the summer light in *Call Me By Your Name*, a Broadway curtain-up.
 2. **Journey:** pale winter skin, then the airbrush moment, then the three tan levels, then
-   Spray & Save at $9.99, then book.
+   memberships from $9.99, then book.
 3. **Energy:** calm open, building to a big reveal mid-page, confident and steady at the close.
 4. **Feeling and the one moment:** the visitor scrolls and the skin deepens, BASE to BRONZED,
    under their thumb.
@@ -82,7 +84,7 @@ ground can be the protagonist. Why the other seven lost:
 3  Delight       a hard wipe paints AIRBRUSHED across the screen; the ground warms one step
    Anticipation  authored silence: warm ground, no copy, ~0.7 viewport
 4  Awe           the ground deepens through three shades as each level name lands at poster scale
-5  Relief        the price is small and fair: $9.99, one tan, 30% off extras
+5  Relief        the price is small and fair: memberships from $9.99
 6  Resolve       everything gets small and still; address, phone, one underlined link
 ```
 
