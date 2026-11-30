@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400..600&display=swap">
 <link rel="stylesheet" href="scrollcraft.css">
 <link rel="stylesheet" href="menu.css">
-<link rel="preload" as="image" href="assets/hero.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/ss-loop-poster.jpg">
 <style>
   :root {
     /* Six roles. The page's own script rewrites canvas, ink and ink-soft as the
@@ -290,21 +290,20 @@
   /* -------------------------------------------------- hero photo ---- */
   .hero__photo {
     position: absolute; inset: 0; z-index: 30; overflow: hidden; pointer-events: none;
-    background: #201918; /* the photo's own backdrop, so a portrait shot fills a wide screen seamlessly */
+    background: #DBDCD9; /* the video's own backdrop, so letterboxing is invisible */
     opacity: calc(1 - var(--sc-p, 0) * 2.8);
     transform: scale(calc(1 + var(--sc-p, 0) * 0.45));
     filter: blur(calc(var(--sc-p, 0) * 18px));
     transform-origin: 50% 38%;
     will-change: opacity, transform, filter;
   }
-  .hero__photo picture { display: block; width: 100%; height: 100%; }
-  .hero__photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 18%; }
-  /* Wide screens: show the whole portrait, blended into its backdrop at the edges. */
-  @media (min-aspect-ratio: 4/5) {
-    .hero__photo img {
-      object-fit: contain; object-position: 50% 100%;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
-              mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  .hero__photo video { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 46% 50%; }
+  /* Tall screens: show the whole medallion instead of cropping it. */
+  @media (max-aspect-ratio: 1/1) {
+    .hero__photo video {
+      object-fit: contain; height: auto; aspect-ratio: 16 / 9; position: absolute; top: 50%; translate: 0 -55%; transform: scale(1.35);
+      -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+              mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
     }
   }
   /* The headline starts small and deep, behind the photo, and comes forward as the photo leaves. */
@@ -350,13 +349,10 @@
   <!-- 1 · RECOGNITION: pin. Planes: photo (front, leaves on scroll), sun glow, SUN (back), copy (rises from behind the photo). -->
   <section data-sc-act="pin" data-sc-span="2.4" data-tan="#F1E4D6" data-tan-p="0.2" data-shade-at="0" id="bare">
     <div data-sc-stage class="hero">
-      <!-- The photo is the whole first screen. Scrolling pushes it toward the
-           viewer and away; the headline rises out from behind it. -->
+      <!-- The looping SS film is the whole first screen. Scrolling pushes it toward
+           the viewer and away; the headline rises out from behind it. -->
       <div class="hero__photo">
-        <picture>
-          <source srcset="assets/hero.webp" type="image/webp">
-          <img src="assets/hero.jpg" width="971" height="1619" alt="A smiling woman with a deep, glowing tan" fetchpriority="high">
-        </picture>
+        <video src="assets/ss-loop.mp4" poster="assets/ss-loop-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="The Sun Studio Tan SS medallion turning in the light"></video>
       </div>
       <p class="hero__word" aria-hidden="true">SUN</p>
       <div class="hero__sun" aria-hidden="true"></div>
@@ -615,11 +611,20 @@
   });
 
   function topState() { document.body.classList.toggle('at-top', scrollY < innerHeight * 0.04); }
+  /* The hero film: still under reduced motion, paused once it has faded out. */
+  var film = document.querySelector('.hero__photo video');
+  if (film && reduce) { film.removeAttribute('autoplay'); film.pause(); }
+  function filmState() {
+    if (!film || reduce) return;
+    var gone = scrollY > innerHeight * 1.2;
+    if (gone && !film.paused) film.pause();
+    else if (!gone && film.paused) { var pr = film.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  }
   topState();
   var ticking = false;
   addEventListener('scroll', function () {
     if (ticking) return; ticking = true;
-    requestAnimationFrame(function () { ticking = false; paint(); topState(); });
+    requestAnimationFrame(function () { ticking = false; paint(); topState(); filmState(); });
   }, { passive: true });
   function remeasure() { measure(); lastHex = ''; paint(); }
   addEventListener('resize', remeasure);
