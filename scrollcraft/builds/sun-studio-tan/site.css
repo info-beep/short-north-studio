@@ -203,3 +203,9 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22e
 .foot a { color: inherit; }
 .foot a:hover { color: var(--light); }
 .foot__fine { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,244,232,0.15); font-size: 0.85rem; }
+
+/* photos */
+.photo { margin: 2rem 0 0; }
+.photo img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 4px 8px rgba(43,26,16,0.12), 0 18px 40px -10px rgba(43,26,16,0.3); }
+.photo figcaption { margin-top: 0.75rem; font-size: 0.9rem; color: var(--ink-soft); }
+@media (min-width: 861px) { .split .photo { max-width: 26rem; } }

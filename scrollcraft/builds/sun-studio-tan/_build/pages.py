@@ -527,7 +527,7 @@ page("about/index.html",
 </div></section>
 
 <section class="sec"><div class="wrap split">
-  <div><p class="eyebrow">In the neighborhood</p><h2>Part of the Short North.</h2></div>
+  <div><p class="eyebrow">In the neighborhood</p><h2>Part of the Short North.</h2><figure class="photo"><picture><source srcset="{{R}}assets/short-north-street.webp" type="image/webp"><img src="{{R}}assets/short-north-street.jpg" width="1000" height="1333" loading="lazy" alt="North High Street at East Poplar in the Short North: brick sidewalk, flower planters and storefronts"></picture><figcaption>Our block of North High Street.</figcaption></figure></div>
   <div class="prose">
     <p>From Highball Halloween with live neon body art to Glow Bingo nights, the studio shows up for the neighborhood it calls home. Follow along for the next one.</p>
   </div>
@@ -595,7 +595,7 @@ page("contact/index.html",
 </div></section>
 
 <section class="sec sec--tint"><div class="wrap split">
-  <div><p class="eyebrow">First visit</p><h2>Getting in.</h2></div>
+  <div><p class="eyebrow">First visit</p><h2>Getting in.</h2><figure class="photo"><picture><source srcset="{{R}}assets/short-north-street.webp" type="image/webp"><img src="{{R}}assets/short-north-street.jpg" width="1000" height="1333" loading="lazy" alt="North High Street at East Poplar in the Short North: brick sidewalk, flower planters and storefronts"></picture><figcaption>North High Street at East Poplar. We're upstairs at 612.</figcaption></figure></div>
   <div><ol class="steps">
     <li><div><h3>Park</h3><p>The Joseph Garage on Russell Street. Keep your ticket for validation.</p></div></li>
     <li><div><h3>Head upstairs</h3><p>We're on the upper floor at 612 N High St. Your booking confirmation has the access details.</p></div></li>

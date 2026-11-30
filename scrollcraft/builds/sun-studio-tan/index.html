@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400..600&display=swap">
 <link rel="stylesheet" href="scrollcraft.css">
 <link rel="stylesheet" href="menu.css">
-<link rel="preload" as="image" href="assets/hero.jpg">
+<link rel="preload" as="image" href="assets/hero.webp" type="image/webp">
 <style>
   :root {
     /* Six roles. The page's own script rewrites canvas, ink and ink-soft as the
@@ -290,14 +290,23 @@
   /* -------------------------------------------------- hero photo ---- */
   .hero__photo {
     position: absolute; inset: 0; z-index: 30; overflow: hidden; pointer-events: none;
-    background: radial-gradient(70% 80% at 55% 40%, #6A3F25 0%, #2B1A10 70%);
+    background: #201918; /* the photo's own backdrop, so a portrait shot fills a wide screen seamlessly */
     opacity: calc(1 - var(--sc-p, 0) * 2.8);
     transform: scale(calc(1 + var(--sc-p, 0) * 0.45));
     filter: blur(calc(var(--sc-p, 0) * 18px));
     transform-origin: 50% 38%;
     will-change: opacity, transform, filter;
   }
-  .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .hero__photo picture { display: block; width: 100%; height: 100%; }
+  .hero__photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 18%; }
+  /* Wide screens: show the whole portrait, blended into its backdrop at the edges. */
+  @media (min-aspect-ratio: 4/5) {
+    .hero__photo img {
+      object-fit: contain; object-position: 50% 100%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+              mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+    }
+  }
   /* The headline starts small and deep, behind the photo, and comes forward as the photo leaves. */
   .hero__copy h1 { transform: scale(clamp(0.72, calc(0.72 + var(--sc-p, 0) * 1.4), 1)); transform-origin: 0 100%; }
   .hero__word { opacity: clamp(0, calc(var(--sc-p, 0) * 3), 1); }
@@ -305,7 +314,6 @@
   body.at-top .rail, body.at-top .menu-toggle, body.at-top [data-sc-progress], body.at-top .hero__mark { opacity: 0; pointer-events: none; }
   .rail, .menu-toggle, .hero__mark { transition: opacity 320ms var(--sc-ease-out); }
   .close__links a { color: var(--sc-ink); }
-  @media (max-width: 860px) { .hero__photo img { object-position: 52% 22%; } }
   @media (prefers-reduced-motion: reduce) {
     .hero__photo { transform: none; filter: none; }
     .hero__copy h1 { transform: none; }
@@ -345,7 +353,10 @@
       <!-- The photo is the whole first screen. Scrolling pushes it toward the
            viewer and away; the headline rises out from behind it. -->
       <div class="hero__photo">
-        <img src="assets/hero.jpg" alt="A smiling woman with a deep, glowing tan" fetchpriority="high" onerror="this.parentNode.classList.add('is-empty');this.remove()">
+        <picture>
+          <source srcset="assets/hero.webp" type="image/webp">
+          <img src="assets/hero.jpg" width="971" height="1619" alt="A smiling woman with a deep, glowing tan" fetchpriority="high">
+        </picture>
       </div>
       <p class="hero__word" aria-hidden="true">SUN</p>
       <div class="hero__sun" aria-hidden="true"></div>
