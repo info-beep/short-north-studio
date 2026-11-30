@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400..600&display=swap">
 <link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="preload" as="image" href="assets/hero.jpg">
 <style>
   :root {
     /* Six roles. The page's own script rewrites canvas, ink and ink-soft as the
@@ -284,6 +286,30 @@
     .close { padding-bottom: 4.5rem; }
   }
   @media (max-width: 400px) { .rail__list li:first-child { display: none; } }
+
+  /* -------------------------------------------------- hero photo ---- */
+  .hero__photo {
+    position: absolute; inset: 0; z-index: 30; overflow: hidden; pointer-events: none;
+    background: radial-gradient(70% 80% at 55% 40%, #6A3F25 0%, #2B1A10 70%);
+    opacity: calc(1 - var(--sc-p, 0) * 2.8);
+    transform: scale(calc(1 + var(--sc-p, 0) * 0.45));
+    filter: blur(calc(var(--sc-p, 0) * 18px));
+    transform-origin: 50% 38%;
+    will-change: opacity, transform, filter;
+  }
+  .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  /* The headline starts small and deep, behind the photo, and comes forward as the photo leaves. */
+  .hero__copy h1 { transform: scale(clamp(0.72, calc(0.72 + var(--sc-p, 0) * 1.4), 1)); transform-origin: 0 100%; }
+  .hero__word { opacity: clamp(0, calc(var(--sc-p, 0) * 3), 1); }
+  /* Nothing but the photo on the first screen. */
+  body.at-top .rail, body.at-top .menu-toggle, body.at-top [data-sc-progress], body.at-top .hero__mark { opacity: 0; pointer-events: none; }
+  .rail, .menu-toggle, .hero__mark { transition: opacity 320ms var(--sc-ease-out); }
+  .close__links a { color: var(--sc-ink); }
+  @media (max-width: 860px) { .hero__photo img { object-position: 52% 22%; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__photo { transform: none; filter: none; }
+    .hero__copy h1 { transform: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .hero__word, .hero__sun { transform: none !important; }
     .strap { transition: none; }
@@ -309,15 +335,22 @@
   </div>
 </nav>
 
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-toggle__bars" aria-hidden="true"></span>Menu</button>
+
 <main id="top">
 
-  <!-- 1 · RECOGNITION: pin, greet. Planes: sun (front light), SUN (back), copy (mid). -->
-  <section data-sc-act="pin" data-sc-span="1.6" data-tan="#F1E4D6" data-tan-p="0.2" data-shade-at="0" id="bare">
+  <!-- 1 · RECOGNITION: pin. Planes: photo (front, leaves on scroll), sun glow, SUN (back), copy (rises from behind the photo). -->
+  <section data-sc-act="pin" data-sc-span="2.4" data-tan="#F1E4D6" data-tan-p="0.2" data-shade-at="0" id="bare">
     <div data-sc-stage class="hero">
+      <!-- The photo is the whole first screen. Scrolling pushes it toward the
+           viewer and away; the headline rises out from behind it. -->
+      <div class="hero__photo">
+        <img src="assets/hero.jpg" alt="A smiling woman with a deep, glowing tan" fetchpriority="high" onerror="this.parentNode.classList.add('is-empty');this.remove()">
+      </div>
       <p class="hero__word" aria-hidden="true">SUN</p>
       <div class="hero__sun" aria-hidden="true"></div>
       <p class="hero__mark">Sun Studio Tan</p>
-      <div class="sc-copy sc-copy--lead" data-sc-cue="0 0.82 0">
+      <div class="sc-copy sc-copy--lead hero__copy" data-sc-cue="0.1 0.9 0.22 0.12">
         <h1 class="sc-display" data-sc-kinetic="lines">Pale is <em>a choice.</em></h1>
         <p class="hero__sub">Custom airbrush tans, applied by hand, in the Short North.</p>
         <a class="cta" href="https://book.sunstudiotan.com">Book Your Tan</a>
@@ -406,8 +439,8 @@
         </div>
         <ul class="member__terms">
           <li>Unlimited BASE, BUILD and BRONZED.<span>Unlimited memberships for every level. See current rates when you book. One-month minimum, cancel anytime after from your member account.</span></li>
-          <li>LED teeth whitening: $139.<span>One 30-minute BleachBright session.</span></li>
-          <li>Bridal Trial: $125.<span>Give us the date and we&rsquo;ll plan the trial and the final tan around it.</span></li>
+          <li><a href="teeth-whitening/index.html">LED teeth whitening</a>: $139.<span>One 30-minute BleachBright session.</span></li>
+          <li><a href="spray-tanning/bridal/index.html">Bridal Trial</a>: $125.<span>Give us the date and we&rsquo;ll plan the trial and the final tan around it.</span></li>
         </ul>
       </div>
     </div>
@@ -422,13 +455,21 @@
         <p>Validated parking at The Joseph Garage on Russell Street.</p>
         <a class="close__book" href="https://book.sunstudiotan.com">Book Your Tan</a>
         <p>BleachBright LED teeth whitening, too.</p>
+        <p class="close__links"><a href="spray-tanning/index.html">Spray Tanning</a> · <a href="pricing/index.html">Pricing</a> · <a href="faq/index.html">FAQs &amp; Tan Prep</a> · <a href="contact/index.html">Contact</a></p>
       </div>
     </div>
   </section>
 
 </main>
 
+<div class="menu-panel" id="site-menu" role="dialog" aria-modal="true" aria-label="Site menu" inert tabindex="-1">
+  <div class="menu-panel__top"><a class="menu-panel__mark" href="index.html">Sun Studio Tan</a><button class="menu-close" type="button">Close</button></div>
+  <nav aria-label="All pages"><ul class="menu-list"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="spray-tanning/index.html">Spray Tanning</a><ul class="menu-sub"><li><a href="spray-tanning/classic-airbrush/index.html">Classic Airbrush</a></li><li><a href="spray-tanning/heated-evolv-airbrush/index.html">Heated EVOLV Airbrush</a></li><li><a href="spray-tanning/find-your-tan/index.html">Find Your Tan</a></li><li><a href="spray-tanning/bridal/index.html">Bridal & Special Events</a></li></ul></li><li><a href="teeth-whitening/index.html">Teeth Whitening</a></li><li><a href="pricing/index.html">Pricing & Memberships</a></li><li><a href="about/index.html">About</a></li><li><a href="faq/index.html">FAQs & Tan Prep</a></li><li><a href="contact/index.html">Contact & Location</a></li></ul></nav>
+  <div class="menu-panel__foot"><a class="menu-book" href="https://book.sunstudiotan.com">Book Now</a><span>612 N High St, upstairs, Columbus, OH 43215</span><a href="tel:+16143330051">Call or text (614) 333-0051</a></div>
+</div>
+
 <script src="scrollcraft.js"></script>
+<script src="site.js"></script>
 <script>ScrollCraft.mount(document.body);</script>
 <script>
 /* The page's own tan. Not an engine device: every [data-tan] is an anchor on a
@@ -562,10 +603,12 @@
     });
   });
 
+  function topState() { document.body.classList.toggle('at-top', scrollY < innerHeight * 0.04); }
+  topState();
   var ticking = false;
   addEventListener('scroll', function () {
     if (ticking) return; ticking = true;
-    requestAnimationFrame(function () { ticking = false; paint(); });
+    requestAnimationFrame(function () { ticking = false; paint(); topState(); });
   }, { passive: true });
   function remeasure() { measure(); lastHex = ''; paint(); }
   addEventListener('resize', remeasure);
