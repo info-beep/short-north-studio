@@ -172,7 +172,7 @@ TRIO = f'''<div class="trio">
 VISIT = '''<ol class="steps">
   <li><div><h3>Talk shade first</h3><p>Tell us the depth you want, the date you need it for, and anything your skin has done with color before. We match the formula and shade to you.</p></div></li>
   <li><div><h3>Airbrushed by hand</h3><p>A real person applies your tan in the studio, adjusting coverage as we go. No booth, no UV.</p></div></li>
-  <li><div><h3>Rinse on your schedule</h3><p>You leave with the rinse time for your formula. Need to shower sooner? Add the 2-Hour Rinse or the Express Upgrade, $9 each.</p></div></li>
+  <li><div><h3>Rinse on your schedule</h3><p>You leave with the rinse time for your formula. Need to shower sooner? Add the Express Upgrade, a 2-hour rinse, for $9.</p></div></li>
   <li><div><h3>Let it develop</h3><p>Color can keep developing after the first rinse, often through the next day. About 7 to 10 days of wear is typical, depending on your skin, prep and aftercare.</p></div></li>
 </ol>'''
 
@@ -181,7 +181,7 @@ FAQ = [
     ("Will it look orange?", "We tailor the shade and depth to your skin tone and what you want. If you usually pull warm or have had an orange result somewhere else, tell us at your appointment. Our violet-brown BUILD formula is the one to ask about, or we will choose another option with you."),
     ("How do I prep, and what should I wear?", "Gently exfoliate and do any shaving or waxing the day before. Arrive clean, dry and free of heavy lotions, oils and deodorant. Bring loose, dark clothes and easy shoes for afterward. Follow the prep instructions sent with your booking."),
     ("How do I choose BASE, BUILD or BRONZED?", "BASE for an everyday glow, BUILD for a deeper violet-brown tone, BRONZED for the warm Evolv experience and a customized finish. Still undecided? Try <a href=\"{R}spray-tanning/find-your-tan/index.html\">Find Your Tan</a>, or tell us your preferred depth and occasion when you arrive."),
-    ("When can I shower, and when is the color finished?", "Follow the rinse time assigned to your formula. Want to shower sooner? Add the 2-Hour Rinse or the Express Upgrade ($9 each) when you book. Color can still develop afterward, often through the next day. Hold off on sweating, swimming or getting wet until your rinse instructions say so."),
+    ("When can I shower, and when is the color finished?", "Follow the rinse time assigned to your formula. Want to shower sooner? Add the Express Upgrade, a 2-hour rinse, for $9 when you book. Color can still develop afterward, often through the next day. Hold off on sweating, swimming or getting wet until your rinse instructions say so."),
     ("How do I keep my color even?", "Follow the first-rinse instructions, pat dry, and moisturize regularly once the color has developed. Go easy on harsh scrubs and long, hot soaks."),
     ("How should I plan for a wedding or photos?", "Book a trial a few weeks ahead if you can. The final tan usually lands one or two days before the event. Give us the date and we will work backward with you. More on the <a href=\"{R}spray-tanning/bridal/index.html\">bridal page</a>."),
     ("What's the cancellation or late policy?", "Cancel or reschedule at least five hours before your appointment. Arriving 10 minutes late forfeits the appointment and a fee applies. Your booking confirmation shows the fee."),
@@ -311,7 +311,7 @@ page("spray-tanning/heated-evolv-airbrush/index.html",
   <div>
     <p class="eyebrow">BRONZED pricing</p>
     <h2>Heated Evolv, one session.</h2>
-    <p class="soft prose" style="margin-top:1rem">Or go unlimited: the Bronzed membership is $59.99 a month for unlimited tans on every solution, plus a whitening session at member pricing. Bought a Groupon for heated airbrush? Choose the matching Groupon option when you book.</p>
+    <p class="soft prose" style="margin-top:1rem">Or go unlimited: the Bronzed membership is $59.99 a month for unlimited tans on every solution. Bought a Groupon for heated airbrush? Choose the matching Groupon option when you book.</p>
     <div class="hero__actions">{book("Book BRONZED")}</div>
   </div>
   <p class="big-price">$62<small>a session, or $59.99/mo unlimited</small></p>
@@ -421,7 +421,7 @@ page("spray-tanning/bridal/index.html",
 
 page("teeth-whitening/index.html",
      "LED Teeth Whitening in Columbus | BleachBright at Sun Studio Tan",
-     "In-studio BleachBright LED teeth whitening in Columbus' Short North. 30-minute session $139, 3-session package $299, $34 for Bronzed members. Pair it with a spray tan.",
+     "In-studio BleachBright LED teeth whitening in Columbus' Short North. 30-minute session $139, 3-session package $299. Pair it with a spray tan.",
      "#FBF7F2", [], "LED teeth whitening.",
      "A 30-minute BleachBright LED session, in the same studio as your tan. Glow and smile in one trip.",
      book("Book Whitening") + '<a class="link" href="#price">$139 a session</a>',
@@ -429,8 +429,7 @@ page("teeth-whitening/index.html",
   <div><p class="eyebrow">Pricing</p><h2>Simple.</h2></div>
   <div><ul class="rows">
     <li><h3>Single session</h3><span class="price">$139</span><p>One 30-minute in-studio BleachBright LED appointment.</p></li>
-    <li><h3>3-session package</h3><span class="price">$299</span><p>Best for lasting results. Three sessions, redeemed one visit at a time.</p></li>
-    <li><h3>Bronzed member price</h3><span class="price">$34</span><p>One session a month at member pricing with a <a href="{{R}}pricing/index.html#memberships">Bronzed membership</a>.</p></li>
+    <li><h3>3-session package</h3><span class="price">$299</span><p>Best for lasting results. Save $118 over three single sessions. Redeemed one visit at a time.</p></li>
   </ul><p class="note">Check the booking page for current offers and any deposit.</p></div>
 </div></section>
 
@@ -469,8 +468,7 @@ page("pricing/index.html",
   </table>
   <h3 style="margin-top:3rem">Add-ons</h3>
   <ul class="rows">
-    <li><h3>2-Hour Rinse</h3><span class="price">$9</span><p>Rinse add-on for any tan.</p></li>
-    <li><h3>Express Upgrade</h3><span class="price">$9</span><p>5-minute rinse for any tan.</p></li>
+    <li><h3>Express Upgrade</h3><span class="price">$9</span><p>2-hour rinse for any tan, so you can shower sooner.</p></li>
     <li><h3>Wellness Boosts: Lift, Recover, Balance</h3><span class="price">$7 each</span><p>Lift for firmer-feeling skin, Recover to hydrate, Balance to calm and restore. Added to your tan, per visit.</p></li>
   </ul>
 </div></section>
@@ -485,7 +483,7 @@ page("pricing/index.html",
       <tr><th scope="row">Spray &amp; Stay</th><td data-label="What you get">1 tan a month, no commitment, exclusive promos. Card only.</td><td class="num" data-label="Monthly">$9.99</td></tr>
       <tr><th scope="row">Base</th><td data-label="What you get">Up to 2 tans a month, classic finish, upgrade anytime, rewards.</td><td class="num" data-label="Monthly">$24.99</td></tr>
       <tr><th scope="row">Build</th><td data-label="What you get">Unlimited Build tans, any custom color, priority booking, rewards.</td><td class="num" data-label="Monthly">$39.99</td></tr>
-      <tr><th scope="row">Bronzed</th><td data-label="What you get">Unlimited tans on every solution, the heated booth, our longest-lasting finish, rewards, and whitening at the $34 member price.</td><td class="num" data-label="Monthly">$59.99</td></tr>
+      <tr><th scope="row">Bronzed</th><td data-label="What you get">Unlimited tans on every solution, the heated booth, our longest-lasting finish, rewards.</td><td class="num" data-label="Monthly">$59.99</td></tr>
     </tbody>
   </table>
   <p class="note note--dark">$30 annual facility fee, charged at signup. Cancel or pause anytime within the year at no additional charge.</p>
@@ -496,8 +494,7 @@ page("pricing/index.html",
   <div><p class="eyebrow">Everything else</p><h2>Whitening, bridal, gifts.</h2></div>
   <div><ul class="rows">
     <li><h3>LED teeth whitening</h3><span class="price">$139</span><p>One 30-minute BleachBright session. <a href="{{R}}teeth-whitening/index.html">Details</a></p></li>
-    <li><h3>Whitening, 3 sessions</h3><span class="price">$299</span><p>Best for lasting results. Redeemed one at a time.</p></li>
-    <li><h3>Whitening, Bronzed members</h3><span class="price">$34</span><p>One session a month at member pricing.</p></li>
+    <li><h3>Whitening, 3 sessions</h3><span class="price">$299</span><p>Best for lasting results. Save $118 over three singles.</p></li>
     <li><h3>Bridal Trial</h3><span class="price">$125</span><p>Lock in your wedding shade a few weeks out. <a href="{{R}}spray-tanning/bridal/index.html">Bridal planning</a></p></li>
     <li><h3>Gift cards and prepaid bundles</h3><p>Available on the booking site. Bundles redeem one visit at a time.</p></li>
   </ul></div>

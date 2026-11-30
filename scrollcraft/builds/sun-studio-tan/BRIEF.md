@@ -23,8 +23,9 @@ recorded below as accepted assumptions, not as Joey's words. Anything marked
 - Memberships (official price sheet, Nov 30 2026): Spray & Stay $9.99/mo (1 tan/month, no commitment,
   card only, exclusive promos); Base $24.99/mo (up to 2 tans/month); Build $39.99/mo (unlimited Build);
   Bronzed $59.99/mo (unlimited all solutions). $30 annual facility fee at signup, cancel or pause anytime.
-- Add-ons: 2-Hour Rinse $9, Express Upgrade $9, Wellness Boosts Lift / Recover / Balance $7 each.
-- Whitening: single $139, 3-session package $299, Bronzed member price $34.
+- Add-ons: Express Upgrade (2-hour rinse) $9, Wellness Boosts Lift / Recover / Balance $7 each.
+- Whitening: single $139, 3-session package $299 (saves $118). No whitening membership is advertised.
+- No retail products on the site.
 - Bridal Trial $125.
 - Upstairs at 612 N High St; validated parking at The Joseph Garage on Russell Street.
 - Booking: https://book.sunstudiotan.com
