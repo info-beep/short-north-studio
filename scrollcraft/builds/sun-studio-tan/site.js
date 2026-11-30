@@ -22,7 +22,17 @@
     }
     toggle.addEventListener('click', open);
     if (close) close.addEventListener('click', shut);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('is-open')) shut(); });
+    document.addEventListener('keydown', function (e) {
+      if (!panel.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { shut(); return; }
+      if (e.key !== 'Tab') return;
+      /* Keep focus inside the open menu: everything behind it is covered. */
+      var items = panel.querySelectorAll('a[href], button:not([disabled])');
+      var first = items[0], end = items[items.length - 1];
+      var inside = panel.contains(document.activeElement) && document.activeElement !== panel;
+      if (e.shiftKey && (!inside || document.activeElement === first)) { e.preventDefault(); end.focus(); }
+      else if (!e.shiftKey && (!inside || document.activeElement === end)) { e.preventDefault(); first.focus(); }
+    });
     panel.addEventListener('click', function (e) { if (e.target.closest('a')) shut(); });
   }
 
